@@ -3,13 +3,19 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
+    "./prisma/client": {
+      "types": "./generated/prisma/client.ts",
+      "require": "./prisma/client.cjs",
+      "import": "./generated/prisma/client.ts"
+    },
     "./prisma/*": "./generated/prisma/*.ts"
   },
   "scripts": {
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
-    "db:seed": "prisma db seed"
+    "db:seed": "prisma db seed",
+    "db:seed:templates": "tsx prisma/seed-roadmap-templates.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",
